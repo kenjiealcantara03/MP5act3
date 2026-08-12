@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 3: Sort the Entered Array</title>
+</head>
+<body>
+
+<h2>Activity 3: Sort the Entered Array</h2>
+
+<label>Enter Array Size:</label>
+<input type="number" id="arraySize">
+<button onclick="startSort()">Start</button>
+
+<p id="output"></p>
+
+<script>
+function startSort() {
+    let size = Number(document.getElementById("arraySize").value);
+    if (size <= 0) return;
+
+    let arr = [];
+
+    for (let i = 0; i < size; i++) {
+        arr[i] = Number(prompt("Enter value for Index " + i));
+    }
+
+    let original = [...arr];
+
+    // Bubble Sort
+    for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = 0; j < arr.length - 1 - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            }
+        }
+    }
+
+    let html = "<h3>Original Array</h3>" + original.join(" | ");
+    html += "<h3>Sorted Array</h3>" + arr.join(" | ");
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
